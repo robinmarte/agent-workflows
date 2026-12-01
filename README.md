@@ -1,5 +1,7 @@
 # Agent Workflows
 
+[![check](https://github.com/robinmarte/agent-workflows/actions/workflows/check.yml/badge.svg)](https://github.com/robinmarte/agent-workflows/actions/workflows/check.yml)
+
 How I run AI agents on a real software project: one agent plans, one builds, a separate one reviews, and a human makes the calls that matter. Every claim of "done" has to come with evidence.
 
 It follows the planner / generator / evaluator pattern Anthropic describes for long-running agent work, adapted into written rules after running it on a personal project: **69 build briefs, 63 build notes and 47 independent reviews** over the first weeks.
@@ -44,10 +46,19 @@ design doc ──► brief ──► build (fresh session) ──► build notes
 - **Review for what shouldn't be there.** A dedicated pass for leaked information found data being exposed that no done-check asked about.
 - **Short reports get read.** First line: what I need to decide. Detail lives in the notes.
 
-## Templates
+## Templates and checker
 
-- [`templates/brief.md`](templates/brief.md)
-- [`templates/build-notes.md`](templates/build-notes.md)
-- [`templates/review.md`](templates/review.md)
+- [`templates/`](templates): a brief, build notes and a review. Done-checks are numbered `D1`, `D2`, … so every later file answers them by number.
+- [`check.py`](check.py): checks the files against the rules, with no dependencies. It flags a brief with more than four build items or unnumbered checks, notes that skip a check or give no evidence, and a review that says PASSED while a check failed.
+- [`examples/receipt-splitter`](examples/receipt-splitter): an invented project run through one full loop: brief, build notes with a parked failure, and a review that holds the gate.
+
+```bash
+python check.py brief   examples/receipt-splitter/01-brief.md
+python check.py notes   examples/receipt-splitter/01-brief.md examples/receipt-splitter/01-build-notes.md
+python check.py review  examples/receipt-splitter/01-brief.md examples/receipt-splitter/01-review.md
+python -m unittest tests/test_check.py
+```
+
+The method doesn't depend on one AI vendor: any coding agent can play the builder, as long as its work goes through the same brief, notes and review.
 
 The project itself stays private; this repo is the method.

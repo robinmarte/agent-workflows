@@ -17,9 +17,9 @@
 
 ## Done means
 
-- [ ] <checkable item, with how it will be checked>
-- [ ] <checkable item>
-- [ ] Nothing outside this brief changed; no errors in the log; notes written with evidence per item.
+- [ ] D1: <checkable item, with how it will be checked>
+- [ ] D2: <checkable item>
+- [ ] D3: Nothing outside this brief changed; no errors in the log; notes written with evidence per item.
 
 ## What not to touch
 

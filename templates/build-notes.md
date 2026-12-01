@@ -10,7 +10,7 @@
 
 | Check | Result | Evidence |
 |---|---|---|
-| <item from the brief> | PASS / FAIL | <assertion output, log excerpt, or screenshot reference> |
+| D1: <item from the brief> | PASS / FAIL | <assertion output, log excerpt, or screenshot reference> |
 
 ## Final numbers
 

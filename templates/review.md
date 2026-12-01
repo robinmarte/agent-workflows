@@ -10,7 +10,7 @@
 
 | Brief check | Status | Evidence level and source |
 |---|---|---|
-| <item> | Pass / Partial / Not tested | <what proves it, and at what level> |
+| D1: <item> | Pass / Partial / Not tested / Fail | <what proves it, and at what level> |
 
 ## Outside the checks
 

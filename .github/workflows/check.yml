@@ -1,0 +1,18 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest -v tests/test_check.py
+      - name: Check the worked example
+        run: |
+          cd examples/receipt-splitter
+          python ../../check.py brief 01-brief.md
+          python ../../check.py notes 01-brief.md 01-build-notes.md
+          python ../../check.py review 01-brief.md 01-review.md
